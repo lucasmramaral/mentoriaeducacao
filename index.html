@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Hub – Programa de Mentoria Serpro</title>
+
+  <!-- Fonts + Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#002b5c',
+            emeraldx: '#10b981',
+            ink: '#0f172a',
+            mist: '#f8fafc',
+            line: '#dbe4f0',
+          },
+          boxShadow: {
+            soft: '0 12px 40px rgba(15, 23, 42, 0.08)',
+            card: '0 10px 30px rgba(2, 43, 92, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .glass {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .section-page { display: none; }
+    .section-page.active { display: block; }
+    .nav-link.active {
+      color: #10b981;
+      font-weight: 700;
+    }
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(0,43,92,.88) 0%, rgba(0,43,92,.76) 36%, rgba(0,43,92,.28) 100%);
+    }
+    .grid-bg {
+      background-image: radial-gradient(circle at 1px 1px, rgba(16,185,129,0.12) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <button onclick="showPage('home')" class="flex items-center gap-3 text-left">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy text-white shadow-card">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6.75V5.25A2.25 2.25 0 0013.5 3h-3A2.25 2.25 0 008.25 5.25v1.5m-3 0h13.5A2.25 2.25 0 0121 9v9.75A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 18.75V9a2.25 2.25 0 012.25-2.25z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-emeraldx">Talent Hub</p>
+          <h1 class="text-sm font-bold text-navy sm:text-base">Programa de Mentoria Serpro</h1>
+        </div>
+      </button>
+
+      <nav class="hidden items-center gap-8 md:flex">
+        <button class="nav-link text-sm font-medium text-slate-700 transition hover:text-emeraldx" data-page="home" onclick="showPage('home')">Home</button>
+        <button class="nav-link text-sm font-medium text-slate-700 transition hover:text-emeraldx" data-page="talentos" onclick="showPage('talentos')">Explorar Talentos</button>
+        <button class="nav-link text-sm font-medium text-slate-700 transition hover:text-emeraldx" data-page="perfil" onclick="showPage('perfil')">Perfil</button>
+        <button class="nav-link text-sm font-medium text-slate-700 transition hover:text-emeraldx" data-page="edital" onclick="showPage('edital')">Edital & Inscrição</button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="showPage('edital')" class="hidden rounded-full bg-emeraldx px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:scale-[1.02] sm:inline-flex">Manifestar Interesse</button>
+        <button id="mobileMenuBtn" class="inline-flex rounded-xl border border-slate-200 p-2 text-slate-700 md:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white md:hidden">
+      <div class="space-y-1 px-4 py-4">
+        <button class="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50" onclick="showPage('home'); toggleMobileMenu(false)">Home</button>
+        <button class="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50" onclick="showPage('talentos'); toggleMobileMenu(false)">Explorar Talentos</button>
+        <button class="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50" onclick="showPage('perfil'); toggleMobileMenu(false)">Perfil</button>
+        <button class="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-50" onclick="showPage('edital'); toggleMobileMenu(false)">Edital & Inscrição</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="page-home" class="section-page active">
+      <section class="relative isolate overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80"
+          alt="Equipe corporativa em reunião por videoconferência"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="relative mx-auto flex min-h-[78vh] max-w-7xl items-center px-4 py-20 sm:px-6 lg:px-8">
+          <div class="max-w-3xl text-white">
+            <span class="mb-5 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90">Mentoria, protagonismo e liderança em desenvolvimento</span>
+            <h2 class="max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">Talent Hub – Programa de Mentoria Serpro</h2>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-slate-100 sm:text-lg">
+              Um espaço para dar visibilidade a profissionais com alto potencial de liderança técnica e institucional, conectando trajetórias, experiências reais e competências que impulsionam o futuro do Serpro.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <button onclick="showPage('talentos')" class="rounded-full bg-emeraldx px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:scale-[1.02]">Explorar talentos</button>
+              <button onclick="showPage('edital')" class="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20">Conhecer o edital</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative -mt-14 z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-sm font-medium text-slate-500">NPS do Programa</p>
+            <div class="mt-3 flex items-end gap-2">
+              <span class="text-4xl font-extrabold text-navy">95</span>
+              <span class="mb-1 text-sm font-semibold text-emeraldx">excelência percebida</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Índice que traduz a confiança dos participantes na experiência de mentoria como instrumento concreto de desenvolvimento.</p>
+          </div>
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-sm font-medium text-slate-500">Sessões realizadas</p>
+            <div class="mt-3 flex items-end gap-2">
+              <span class="text-4xl font-extrabold text-navy">800+</span>
+              <span class="mb-1 text-sm font-semibold text-emeraldx">conexões qualificadas</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Interações estruturadas que fortaleceram repertório, rede interna de colaboração e decisões de carreira no contexto do negócio.</p>
+          </div>
+          <div class="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-slate-200">
+            <p class="text-sm font-medium text-slate-500">Foco estratégico</p>
+            <div class="mt-3 flex items-end gap-2">
+              <span class="text-4xl font-extrabold text-navy">Lideranças</span>
+              <span class="mb-1 text-sm font-semibold text-emeraldx">técnicas e institucionais</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-slate-600">Visibilidade para talentos que combinam conhecimento técnico, visão sistêmica e capacidade de gerar valor público com inovação.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-8 lg:grid-cols-3">
+          <div class="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-slate-200">
+            <div class="mb-4 inline-flex rounded-2xl bg-slate-100 p-3 text-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy">Sobre o Programa de Mentoria</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              O Programa de Mentoria Serpro amplia o protagonismo profissional por meio do encontro entre experiência, escuta qualificada e desafios reais do contexto organizacional. A iniciativa fortalece trajetórias, incentiva a aprendizagem contínua e cria pontes entre talentos em desenvolvimento e profissionais com repertório consolidado.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-slate-200">
+            <div class="mb-4 inline-flex rounded-2xl bg-slate-100 p-3 text-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3h5.25m-8.25 8.25h13.5A2.25 2.25 0 0020.25 17V7A2.25 2.25 0 0018 4.75H6A2.25 2.25 0 003.75 7v10A2.25 2.25 0 006 19.25z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy">O que é Mentoria</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              Mentoria é uma relação estruturada de desenvolvimento baseada em diálogo, reflexão e troca de experiências. No Serpro, ela se destaca pela escuta cuidadosa, pelo feedback orientado ao crescimento e pela capacidade de apoiar decisões de carreira com base em vivências concretas do ambiente público de tecnologia.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-8 shadow-soft ring-1 ring-slate-200">
+            <div class="mb-4 inline-flex rounded-2xl bg-slate-100 p-3 text-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m6 2.25a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy">Impacto para o negócio</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              O Talent Hub transforma a mentoria em vitrine institucional de talentos, reforçando a valorização interna, a mobilidade de conhecimento e a identificação de profissionais com potencial para liderar iniciativas críticas em tecnologia, gestão e inovação pública.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <span class="text-sm font-semibold uppercase tracking-[0.22em] text-emeraldx">Depoimentos</span>
+              <h3 class="mt-2 text-3xl font-bold text-navy">Percepções sobre a experiência</h3>
+            </div>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-3">
+            <article class="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-soft">
+              <p class="text-base leading-8 text-slate-700">“A mentoria nos permitiu reconhecer talentos com maturidade técnica e visão institucional, fortalecendo uma cultura mais integrada de desenvolvimento.”</p>
+              <div class="mt-6 border-t border-slate-200 pt-5">
+                <p class="font-semibold text-navy">Diretoria de Pessoas</p>
+                <p class="text-sm text-slate-500">DP</p>
+              </div>
+            </article>
+            <article class="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-soft">
+              <p class="text-base leading-8 text-slate-700">“O Programa amplia repertório, encurta distâncias entre áreas e favorece o surgimento de lideranças mais preparadas para ambientes complexos.”</p>
+              <div class="mt-6 border-t border-slate-200 pt-5">
+                <p class="font-semibold text-navy">Diretoria de Pessoas e Assuntos Jurídicos</p>
+                <p class="text-sm text-slate-500">DIPEJ</p>
+              </div>
+            </article>
+            <article class="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-soft">
+              <p class="text-base leading-8 text-slate-700">“Ao conectar experiência e ambição profissional, a mentoria gera valor para o negócio e reforça o compromisso do Serpro com o desenvolvimento de pessoas.”</p>
+              <div class="mt-6 border-t border-slate-200 pt-5">
+                <p class="font-semibold text-navy">Diretoria de Negócios Econômico-Financeiros</p>
+                <p class="text-sm text-slate-500">DINEF</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="rounded-[2rem] bg-navy px-8 py-10 text-white shadow-card sm:px-10 lg:flex lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <h3 class="text-3xl font-bold">Visibilidade para talentos que impulsionam o futuro do Serpro</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-200">Explore perfis, conheça trajetórias e identifique profissionais com competências relevantes para desafios estratégicos em tecnologia, gestão e transformação pública.</p>
+          </div>
+          <div class="mt-6 lg:mt-0">
+            <button onclick="showPage('talentos')" class="rounded-full bg-emeraldx px-6 py-3 text-sm font-semibold text-white transition hover:scale-[1.02]">Conhecer os mentorados</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TALENTOS -->
+    <section id="page-talentos" class="section-page">
+      <section class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <span class="text-sm font-semibold uppercase tracking-[0.22em] text-emeraldx">Banco de talentos</span>
+          <h2 class="mt-3 text-4xl font-extrabold text-navy">Explorar Talentos</h2>
+          <p class="mt-4 max-w-3xl text-base leading-8 text-slate-600">Perfis de mentorados com potencial para ampliar seu impacto técnico e institucional no Serpro, com competências-chave para contextos de inovação, gestão e geração de valor público.</p>
+        </div>
+      </section>
+
+      <section class="grid-bg mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="mb-8 grid gap-4 rounded-[2rem] bg-white p-5 shadow-soft ring-1 ring-slate-200 lg:grid-cols-[1.2fr_1fr_1fr]">
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="Buscar por nome, cargo ou competência" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 pl-11 text-sm outline-none ring-0 transition focus:border-emeraldx focus:bg-white" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <select id="competencyFilter" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white">
+            <option value="">Todas as competências</option>
+            <option value="ESG">ESG</option>
+            <option value="Cloud">Cloud</option>
+            <option value="IA">IA</option>
+            <option value="Dados">Dados</option>
+            <option value="Segurança">Segurança</option>
+            <option value="UX">UX</option>
+            <option value="Governança">Governança</option>
+            <option value="Agilidade">Agilidade</option>
+          </select>
+          <select id="areaFilter" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white">
+            <option value="">Todas as áreas</option>
+            <option value="Arquitetura">Arquitetura</option>
+            <option value="Dados">Dados</option>
+            <option value="Produtos">Produtos</option>
+            <option value="Segurança">Segurança</option>
+            <option value="ESG">ESG</option>
+            <option value="Transformação Digital">Transformação Digital</option>
+            <option value="Experiência">Experiência</option>
+            <option value="Governança">Governança</option>
+          </select>
+        </div>
+
+        <div id="talentGrid" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="page-perfil" class="section-page">
+      <section class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <span class="text-sm font-semibold uppercase tracking-[0.22em] text-emeraldx">Perfil em destaque</span>
+          <h2 class="mt-3 text-4xl font-extrabold text-navy">Trajetória, impacto e potencial</h2>
+          <p class="mt-4 max-w-3xl text-base leading-8 text-slate-600">Ao selecionar um talento, o sistema carrega um perfil detalhado com contexto profissional, projetos relevantes e competências que podem apoiar iniciativas estratégicas do Serpro.</p>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 xl:grid-cols-[420px_1fr]">
+          <aside class="rounded-[2rem] bg-white p-5 shadow-soft ring-1 ring-slate-200">
+            <img id="profileImage" src="" alt="Foto do mentorado" class="h-[460px] w-full rounded-[1.5rem] object-cover" />
+            <div class="mt-5 rounded-[1.5rem] bg-slate-50 p-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-emeraldx">Competências-chave</p>
+              <div id="profileBadges" class="mt-4 flex flex-wrap gap-2"></div>
+            </div>
+          </aside>
+
+          <article class="rounded-[2rem] bg-white p-8 shadow-soft ring-1 ring-slate-200">
+            <div class="flex flex-col gap-6 border-b border-slate-200 pb-8 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">Mentorado em visibilidade</p>
+                <h3 id="profileName" class="mt-2 text-3xl font-extrabold text-navy"></h3>
+                <p id="profileRole" class="mt-2 text-lg font-medium text-slate-600"></p>
+              </div>
+              <button id="teamsButton" class="inline-flex items-center justify-center rounded-full bg-emeraldx px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:scale-[1.02]">Contactar via Teams</button>
+            </div>
+
+            <div class="mt-8 grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
+              <div>
+                <h4 class="text-lg font-bold text-navy">Minibio</h4>
+                <div id="profileBio" class="mt-4 space-y-4 text-sm leading-8 text-slate-600"></div>
+              </div>
+              <div class="rounded-[1.5rem] bg-slate-50 p-6">
+                <h4 class="text-lg font-bold text-navy">Projetos de impacto</h4>
+                <ul id="profileProjects" class="mt-4 space-y-3 text-sm leading-7 text-slate-600"></ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- EDITAL -->
+    <section id="page-edital" class="section-page">
+      <section class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <span class="text-sm font-semibold uppercase tracking-[0.22em] text-emeraldx">Participação</span>
+          <h2 class="mt-3 text-4xl font-extrabold text-navy">Edital & Inscrição</h2>
+          <p class="mt-4 max-w-3xl text-base leading-8 text-slate-600">Acompanhe o cronograma da edição 2026 e registre sua manifestação de interesse para participar desta jornada de desenvolvimento e visibilidade profissional.</p>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 xl:grid-cols-[1fr_1.1fr]">
+          <div class="space-y-8">
+            <div class="rounded-[2rem] bg-white p-8 shadow-soft ring-1 ring-slate-200">
+              <h3 class="text-2xl font-bold text-navy">Cronograma 2026</h3>
+              <div class="mt-8 space-y-6">
+                <div class="flex gap-4">
+                  <div class="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-navy text-sm font-bold text-white">1</div>
+                  <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emeraldx">Inscrições</p>
+                    <h4 class="mt-1 text-lg font-bold text-navy">16/03 a 26/03</h4>
+                    <p class="mt-2 text-sm leading-7 text-slate-600">Período para manifestação de interesse e registro dos dados profissionais e motivações de participação.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-navy text-sm font-bold text-white">2</div>
+                  <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emeraldx">Matching</p>
+                    <h4 class="mt-1 text-lg font-bold text-navy">27/03 a 03/04</h4>
+                    <p class="mt-2 text-sm leading-7 text-slate-600">Etapa de análise de perfis, interesses e sinergias para promover conexões mais qualificadas entre participantes.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-navy text-sm font-bold text-white">3</div>
+                  <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emeraldx">Lançamento oficial</p>
+                    <h4 class="mt-1 text-lg font-bold text-navy">06/04</h4>
+                    <p class="mt-2 text-sm leading-7 text-slate-600">Apresentação da jornada, critérios, orientações e direcionadores estratégicos do Programa de Mentoria Serpro 2026.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-[2rem] bg-navy p-8 text-white shadow-card">
+              <h3 class="text-2xl font-bold">Fale conosco</h3>
+              <p class="mt-4 text-sm leading-7 text-slate-200">Para dúvidas sobre o Talent Hub, critérios de participação ou agenda da edição 2026, entre em contato com a equipe responsável.</p>
+              <a href="mailto:educacao@serpro.gov.br" class="mt-5 inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:scale-[1.02]">educacao@serpro.gov.br</a>
+            </div>
+          </div>
+
+          <div class="rounded-[2rem] bg-white p-8 shadow-soft ring-1 ring-slate-200">
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold text-navy">Manifestação de Interesse</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">Preencha seus dados para sinalizar interesse em participar do Programa e integrar o ecossistema de talentos em desenvolvimento.</p>
+            </div>
+
+            <form id="interestForm" class="grid gap-5 md:grid-cols-2">
+              <div class="md:col-span-2">
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Nome completo</label>
+                <input type="text" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white" placeholder="Digite seu nome" />
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">E-mail corporativo</label>
+                <input type="email" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white" placeholder="nome@serpro.gov.br" />
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Cargo</label>
+                <input type="text" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white" placeholder="Ex: Analista / Especialista" />
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Diretoria / Área</label>
+                <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white">
+                  <option>Selecione</option>
+                  <option>DP</option>
+                  <option>DIPEJ</option>
+                  <option>DINEF</option>
+                  <option>DIRCL</option>
+                  <option>SUPET</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Área de interesse</label>
+                <select class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white">
+                  <option>Selecione</option>
+                  <option>Liderança técnica</option>
+                  <option>Liderança institucional</option>
+                  <option>Inovação</option>
+                  <option>Dados e IA</option>
+                  <option>Governança</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Competências em destaque</label>
+                <input type="text" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white" placeholder="Ex: ESG, IA, Cloud, Gestão, UX" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="mb-2 block text-sm font-semibold text-slate-700">Motivação para participar</label>
+                <textarea rows="5" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm outline-none transition focus:border-emeraldx focus:bg-white" placeholder="Descreva como a mentoria pode apoiar seu desenvolvimento e ampliar seu impacto no Serpro"></textarea>
+              </div>
+
+              <div class="md:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <label class="flex items-start gap-3 text-sm text-slate-600">
+                  <input type="checkbox" class="mt-1 rounded border-slate-300 text-emeraldx focus:ring-emeraldx" />
+                  <span>Declaro interesse em participar da edição 2026 e autorizo o uso das informações para análise interna de aderência ao Programa.</span>
+                </label>
+                <button type="submit" class="rounded-full bg-emeraldx px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:scale-[1.02]">Enviar manifestação</button>
+              </div>
+            </form>
+
+            <div id="formFeedback" class="mt-5 hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+              Manifestação registrada com sucesso. Em uma implementação real, os dados seriam enviados para uma lista ou formulário institucional.
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <p>Protótipo visual de alta fidelidade • Talent Hub – Programa de Mentoria Serpro</p>
+      <a href="mailto:educacao@serpro.gov.br" class="font-semibold text-navy hover:text-emeraldx">educacao@serpro.gov.br</a>
+    </div>
+  </footer>
+
+  <script>
+    // =========================
+    // Dados dos mentorados
+    // =========================
+    const talents = [
+      {
+        id: 1,
+        name: 'Fernanda Albuquerque',
+        role: 'Especialista em Estratégia Digital',
+        area: 'Transformação Digital',
+        image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80',
+        badges: ['ESG', 'Governança', 'Inovação'],
+        bio: [
+          'Fernanda construiu sua trajetória no Serpro em iniciativas que conectam tecnologia, gestão e geração de valor público, com forte atuação em transformação organizacional.',
+          'Ao longo do Programa de Mentoria, aprofundou sua visão sistêmica sobre liderança institucional e consolidou repertório para atuar em agendas transversais com múltiplos atores.',
+          'Seu próximo passo é ampliar influência estratégica em projetos de alto impacto, combinando articulação, clareza executiva e foco em resultados sustentáveis.'
+        ],
+        projects: ['Estruturação de painéis executivos para tomada de decisão', 'Apoio à agenda de transformação digital em serviços públicos', 'Integração de indicadores de valor e maturidade institucional']
+      },
+      {
+        id: 2,
+        name: 'Marcos Vinícius Costa',
+        role: 'Arquiteto de Soluções em Nuvem',
+        area: 'Arquitetura',
+        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+        badges: ['Cloud', 'Segurança', 'Agilidade'],
+        bio: [
+          'Marcos atua no Serpro com desenho de arquiteturas escaláveis e sustentáveis, apoiando a modernização de ambientes críticos e a evolução de serviços digitais.',
+          'Na mentoria, fortaleceu competências de comunicação técnica para públicos executivos e ampliou sua capacidade de influenciar decisões além do domínio estritamente tecnológico.',
+          'Tem como ambição liderar frentes estruturantes de arquitetura corporativa, promovendo equilíbrio entre inovação, segurança e eficiência operacional.'
+        ],
+        projects: ['Modernização de ambientes em nuvem híbrida', 'Adoção de boas práticas DevSecOps', 'Desenho de referenciais arquiteturais para serviços críticos']
+      },
+      {
+        id: 3,
+        name: 'Juliana Nascimento',
+        role: 'Gerente de Produtos de Dados',
+        area: 'Dados',
+        image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80',
+        badges: ['Dados', 'IA', 'Produtos'],
+        bio: [
+          'Juliana desenvolveu sua carreira no Serpro conectando inteligência de dados, desenho de produtos e necessidades concretas do negócio público.',
+          'A experiência de mentoria contribuiu para amadurecer seu posicionamento como liderança em formação, especialmente na articulação entre equipes multidisciplinares e objetivos estratégicos.',
+          'Busca ampliar sua atuação na criação de produtos orientados por dados, com foco em impacto, experiência do usuário e decisões mais precisas.'
+        ],
+        projects: ['Roadmap de produtos analíticos para áreas de negócio', 'Aplicação de IA em jornadas de atendimento', 'Estratégia de governança e uso responsável de dados']
+      },
+      {
+        id: 4,
+        name: 'Roberto Almeida',
+        role: 'Consultor de Segurança da Informação',
+        area: 'Segurança',
+        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        badges: ['Segurança', 'Governança', 'Cloud'],
+        bio: [
+          'Roberto tem experiência consolidada em segurança da informação aplicada a ambientes complexos, com atuação próxima a temas de risco, conformidade e resiliência.',
+          'Durante a mentoria, avançou na construção de uma visão mais estratégica do seu papel, conectando temas técnicos à proteção institucional e à continuidade dos serviços.',
+          'Pretende liderar iniciativas de segurança com maior transversalidade, contribuindo para decisões corporativas mais robustas e sustentáveis.'
+        ],
+        projects: ['Planos de reforço de postura de segurança corporativa', 'Revisão de controles em ambientes críticos', 'Ações de conscientização em segurança e risco digital']
+      },
+      {
+        id: 5,
+        name: 'Aline Ferreira',
+        role: 'Especialista em Experiência do Usuário',
+        area: 'Experiência',
+        image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80',
+        badges: ['UX', 'Produtos', 'Inovação'],
+        bio: [
+          'Aline atua na construção de jornadas digitais mais intuitivas e acessíveis, levando a perspectiva do usuário para decisões de produto e serviço no Serpro.',
+          'A mentoria foi decisiva para fortalecer sua confiança em fóruns interdisciplinares e ampliar sua leitura sobre o papel institucional da experiência do usuário.',
+          'Sua ambição é liderar iniciativas que aproximem design, negócio e tecnologia, elevando a qualidade da entrega pública digital.'
+        ],
+        projects: ['Mapeamento de jornadas em serviços públicos digitais', 'Diretrizes de experiência e acessibilidade', 'Facilitação de oficinas de cocriação com áreas de negócio']
+      },
+      {
+        id: 6,
+        name: 'Carlos Eduardo Moreira',
+        role: 'Analista de Inteligência Artificial',
+        area: 'Dados',
+        image: 'https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=900&q=80',
+        badges: ['IA', 'Dados', 'Cloud'],
+        bio: [
+          'Carlos Eduardo vem se destacando no Serpro pela aplicação prática de modelos analíticos e soluções baseadas em inteligência artificial para apoiar ganhos de eficiência e inovação.',
+          'No Programa, refinou sua capacidade de traduzir temas técnicos complexos em narrativas claras para públicos não especializados, fortalecendo seu potencial de liderança técnica.',
+          'Seu objetivo é conduzir iniciativas de IA com responsabilidade, escala e alinhamento ao valor público gerado pela organização.'
+        ],
+        projects: ['Pilotos de IA aplicada à automação de processos', 'Estruturação de requisitos para uso responsável de modelos', 'Integração entre dados, analytics e tomada de decisão']
+      },
+      {
+        id: 7,
+        name: 'Patrícia Gomes',
+        role: 'Analista de Sustentabilidade e ESG',
+        area: 'ESG',
+        image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
+        badges: ['ESG', 'Governança', 'Dados'],
+        bio: [
+          'Patrícia tem ampliado sua atuação em agendas de sustentabilidade, governança e geração de valor, apoiando a internalização de práticas ESG no contexto corporativo.',
+          'A mentoria favoreceu a consolidação de um olhar mais estratégico sobre influência, articulação entre áreas e comunicação de temas complexos para diferentes públicos.',
+          'Busca evoluir como referência em integração entre sustentabilidade, indicadores e decisões de gestão, contribuindo para uma agenda institucional mais madura.'
+        ],
+        projects: ['Apoio a planos de capacitação ESG', 'Sistematização de indicadores de sustentabilidade', 'Articulação de conteúdos para lideranças e áreas técnicas']
+      },
+      {
+        id: 8,
+        name: 'Daniel Ribeiro',
+        role: 'Líder Técnico em Plataformas Digitais',
+        area: 'Transformação Digital',
+        image: 'https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80',
+        badges: ['Cloud', 'Agilidade', 'Inovação'],
+        bio: [
+          'Daniel construiu seu percurso no Serpro liderando entregas técnicas em ambientes digitais de missão crítica, com forte compromisso com colaboração e qualidade.',
+          'Na experiência de mentoria, ampliou sua consciência sobre o papel do líder técnico como articulador de contexto, aprendizado e alinhamento entre times e estratégia.',
+          'Quer avançar para desafios de maior abrangência institucional, conectando excelência técnica, visão de negócio e desenvolvimento de equipes.'
+        ],
+        projects: ['Coordenação técnica de plataformas de serviços digitais', 'Adoção de práticas ágeis em contextos complexos', 'Evolução de pipelines de entrega contínua']
+      },
+      {
+        id: 9,
+        name: 'Luciana Santos',
+        role: 'Especialista em Governança de Portfólio',
+        area: 'Governança',
+        image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80',
+        badges: ['Governança', 'ESG', 'Agilidade'],
+        bio: [
+          'Luciana atua com governança e priorização de iniciativas, apoiando decisões que exigem equilíbrio entre estratégia, capacidade de execução e alinhamento institucional.',
+          'O processo de mentoria ampliou seu repertório para atuar com maior influência em contextos decisórios, reforçando sua segurança em diálogos executivos e interáreas.',
+          'Sua ambição é contribuir para modelos de governança mais integrados, transparentes e orientados ao impacto organizacional.'
+        ],
+        projects: ['Estruturação de ritos de acompanhamento executivo', 'Aprimoramento de critérios de priorização de iniciativas', 'Conexão entre portfólio, indicadores e estratégia']
+      },
+      {
+        id: 10,
+        name: 'André Luiz Barbosa',
+        role: 'Especialista em Modernização de Serviços',
+        area: 'Produtos',
+        image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80',
+        badges: ['Produtos', 'UX', 'Dados'],
+        bio: [
+          'André Luiz tem trajetória voltada à melhoria contínua de serviços digitais, conectando simplificação, experiência do usuário e uso inteligente de informação.',
+          'Ao longo da mentoria, fortaleceu sua visão sobre posicionamento profissional e ampliou sua capacidade de liderar mudanças com diálogo, clareza e orientação a resultado.',
+          'Busca ampliar sua contribuição em projetos de transformação que aproximem tecnologia e necessidades reais de cidadãos, empresas e órgãos públicos.'
+        ],
+        projects: ['Redesenho de jornadas digitais com foco em simplicidade', 'Apoio à modernização de serviços com uso de dados', 'Facilitação de entregas interáreas orientadas ao usuário']
+      }
+    ];
+
+    let currentTalentId = 1;
+
+    // =========================
+    // Navegação SPA
+    // =========================
+    function showPage(pageId) {
+      document.querySelectorAll('.section-page').forEach(section => section.classList.remove('active'));
+      document.getElementById(`page-${pageId}`).classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      if (pageId === 'perfil') {
+        renderProfile(currentTalentId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================
+    // Menu mobile
+    // =========================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMobileMenu(forceState) {
+      if (typeof forceState === 'boolean') {
+        mobileMenu.classList.toggle('hidden', !forceState);
+      } else {
+        mobileMenu.classList.toggle('hidden');
+      }
+    }
+
+    mobileMenuBtn?.addEventListener('click', () => toggleMobileMenu());
+
+    // =========================
+    // Render cards
+    // =========================
+    function badgeTemplate(label) {
+      return `<span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">${label}</span>`;
+    }
+
+    function renderTalentGrid(items) {
+      const grid = document.getElementById('talentGrid');
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-[2rem] bg-white p-10 text-center shadow-soft ring-1 ring-slate-200">
+            <h3 class="text-xl font-bold text-navy">Nenhum perfil encontrado</h3>
+            <p class="mt-3 text-sm text-slate-600">Tente ajustar os filtros para visualizar outros talentos.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(talent => `
+        <article class="group overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-card">
+          <div class="relative overflow-hidden">
+            <img src="${talent.image}" alt="${talent.name}" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-900/55 to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-bold text-navy">${talent.name}</h3>
+                <p class="mt-1 text-sm leading-6 text-slate-600">${talent.role}</p>
+              </div>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">${talent.area}</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              ${talent.badges.map(badgeTemplate).join('')}
+            </div>
+            <button onclick="openProfile(${talent.id})" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-900">Ver perfil detalhado</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterTalents() {
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const competency = document.getElementById('competencyFilter').value;
+      const area = document.getElementById('areaFilter').value;
+
+      const filtered = talents.filter(talent => {
+        const combinedText = `${talent.name} ${talent.role} ${talent.area} ${talent.badges.join(' ')}`.toLowerCase();
+        const matchesSearch = !search || combinedText.includes(search);
+        const matchesCompetency = !competency || talent.badges.includes(competency);
+        const matchesArea = !area || talent.area === area;
+        return matchesSearch && matchesCompetency && matchesArea;
+      });
+
+      renderTalentGrid(filtered);
+    }
+
+    // =========================
+    // Perfil dinâmico
+    // =========================
+    function renderProfile(id) {
+      const talent = talents.find(item => item.id === id) || talents[0];
+      currentTalentId = talent.id;
+
+      document.getElementById('profileImage').src = talent.image;
+      document.getElementById('profileImage').alt = talent.name;
+      document.getElementById('profileName').textContent = talent.name;
+      document.getElementById('profileRole').textContent = talent.role;
+      document.getElementById('profileBadges').innerHTML = talent.badges.map(badgeTemplate).join('');
+      document.getElementById('profileBio').innerHTML = talent.bio.map(paragraph => `<p>${paragraph}</p>`).join('');
+      document.getElementById('profileProjects').innerHTML = talent.projects.map(project => `
+        <li class="flex gap-3">
+          <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-emeraldx"></span>
+          <span>${project}</span>
+        </li>
+      `).join('');
+
+      const teamsButton = document.getElementById('teamsButton');
+      teamsButton.onclick = () => {
+        window.location.href = `mailto:educacao@serpro.gov.br?subject=Contato%20via%20Teams%20-%20${encodeURIComponent(talent.name)}&body=Olá,%20gostaria%20de%20solicitar%20contato%20via%20Teams%20com%20${encodeURIComponent(talent.name)}.`;
+      };
+    }
+
+    function openProfile(id) {
+      renderProfile(id);
+      showPage('perfil');
+    }
+
+    // =========================
+    // Formulário fictício
+    // =========================
+    document.getElementById('interestForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('formFeedback').classList.remove('hidden');
+      this.reset();
+      window.scrollTo({ top: document.getElementById('page-edital').offsetTop + 300, behavior: 'smooth' });
+    });
+
+    // =========================
+    // Eventos de filtro
+    // =========================
+    document.getElementById('searchInput').addEventListener('input', filterTalents);
+    document.getElementById('competencyFilter').addEventListener('change', filterTalents);
+    document.getElementById('areaFilter').addEventListener('change', filterTalents);
+
+    // Inicialização
+    renderTalentGrid(talents);
+    renderProfile(1);
+    showPage('home');
+  </script>
+</body>
+</html>
